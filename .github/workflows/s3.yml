@@ -1,0 +1,18 @@
+name: s3bucket
+on: push
+jobs:
+    s3:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout the github
+              uses: actions/checkout@v3
+            - name: aws credentials
+              uses: aws-actions/configure-aws-credentials@v3
+              with:
+                aws-access-key-id: ${{secrets.AWS_ACCESS_KEYS}}
+                aws-secret-access-key: ${{secrets.AWS_SECRETS_KEYS}}
+                aws-region: ap-south-1
+            - name: copy the index.html
+              run: |
+               aws s3 cp ./index.html s3://pichaeekipovali/index.html
+               
